@@ -1,0 +1,37 @@
+2026-11-28 18:55:10  [get ] https://tcga-pancan-atlas-hub.s3.us-east-1.amazonaws.com/download/Survival_SupplementalTable_S1_20171025_xena_sp  (attempt 1)
+2026-11-28 18:55:12  [get ] https://tcga-pancan-atlas-hub.s3.us-east-1.amazonaws.com/download/Survival_SupplementalTable_S1_20171025_xena_sp  (attempt 2)
+2026-11-28 18:55:16  [get ] https://tcga-pancan-atlas-hub.s3.us-east-1.amazonaws.com/download/Survival_SupplementalTable_S1_20171025_xena_sp  (attempt 3)
+2026-11-28 18:55:22  [get ] https://pancanatlas.xenahubs.net/download/Survival_SupplementalTable_S1_20171025_xena_sp  (attempt 1)
+2026-11-28 18:55:22  [ok  ] TCGA_CDR_xena.tsv  2.4 MB
+2026-11-28 18:55:23  [get ] https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Hs/h.all.v2023.2.Hs.symbols.gmt  (attempt 1)
+2026-11-28 18:55:23  [ok  ] hallmark.gmt  0.0 MB
+2026-11-28 18:55:23  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.BLCA.sampleMap%2FHiSeqV2.gz  (attempt 1)
+2026-11-28 18:55:25  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.BLCA.sampleMap%2FHiSeqV2.gz  (attempt 2)
+2026-11-28 18:55:29  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.BLCA.sampleMap%2FHiSeqV2.gz  (attempt 3)
+2026-11-28 18:55:35  [get ] https://tcga.xenahubs.net/download/TCGA.BLCA.sampleMap/HiSeqV2.gz  (attempt 1)
+2026-11-28 18:55:36  [ok  ] BLCA_HiSeqV2.gz  22.8 MB
+2026-11-28 18:55:36  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.BRCA.sampleMap%2FHiSeqV2.gz  (attempt 1)
+2026-11-28 18:55:38  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.BRCA.sampleMap%2FHiSeqV2.gz  (attempt 2)
+2026-11-28 18:55:42  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.BRCA.sampleMap%2FHiSeqV2.gz  (attempt 3)
+2026-11-28 18:55:48  [get ] https://tcga.xenahubs.net/download/TCGA.BRCA.sampleMap/HiSeqV2.gz  (attempt 1)
+2026-11-28 18:55:50  [ok  ] BRCA_HiSeqV2.gz  64.3 MB
+2026-11-28 18:55:50  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.HNSC.sampleMap%2FHiSeqV2.gz  (attempt 1)
+2026-11-28 18:55:52  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.HNSC.sampleMap%2FHiSeqV2.gz  (attempt 2)
+2026-11-28 18:55:56  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.HNSC.sampleMap%2FHiSeqV2.gz  (attempt 3)
+2026-11-28 18:56:02  [get ] https://tcga.xenahubs.net/download/TCGA.HNSC.sampleMap/HiSeqV2.gz  (attempt 1)
+2026-11-28 18:56:03  [ok  ] HNSC_HiSeqV2.gz  30.4 MB
+2026-11-28 18:56:03  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.KIRC.sampleMap%2FHiSeqV2.gz  (attempt 1)
+2026-11-28 18:56:05  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.KIRC.sampleMap%2FHiSeqV2.gz  (attempt 2)
+2026-11-28 18:56:09  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.KIRC.sampleMap%2FHiSeqV2.gz  (attempt 3)
+2026-11-28 18:56:15  [get ] https://tcga.xenahubs.net/download/TCGA.KIRC.sampleMap/HiSeqV2.gz  (attempt 1)
+2026-11-28 18:56:17  [ok  ] KIRC_HiSeqV2.gz  32.3 MB
+2026-11-28 18:56:17  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.LUAD.sampleMap%2FHiSeqV2.gz  (attempt 1)
+2026-11-28 18:56:19  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.LUAD.sampleMap%2FHiSeqV2.gz  (attempt 2)
+2026-11-28 18:56:23  [get ] https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.LUAD.sampleMap%2FHiSeqV2.gz  (attempt 3)
+2026-11-28 18:56:29  [get ] https://tcga.xenahubs.net/download/TCGA.LUAD.sampleMap/HiSeqV2.gz  (attempt 1)
+2026-11-28 18:56:30  [ok  ] LUAD_HiSeqV2.gz  30.9 MB
+2026-11-28 18:56:35  built BLCA
+2026-11-28 18:56:45  built BRCA
+2026-11-28 18:56:51  built HNSC
+2026-11-28 18:56:57  built KIRC
+2026-11-28 18:57:02  built LUAD

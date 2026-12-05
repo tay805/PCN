@@ -1,0 +1,51 @@
+\begin{tabular}{llrlrr}
+\toprule
+comparator & metric & mean diff (ours-other) & ours better (folds) & wilcoxon\_p & p\_BH \\
+\midrule
+CoxPH (clinical) & c\_harrell & 0.036200 & 21/25 & 0.000045 & 0.000170 \\
+CoxPH (clinical) & c\_uno & 0.036400 & 22/25 & 0.000005 & 0.000039 \\
+CoxPH (clinical) & ibs & -0.005600 & 20/25 & 0.002255 & 0.004833 \\
+Cox-EN & c\_harrell & 0.021000 & 20/25 & 0.000217 & 0.000651 \\
+Cox-EN & c\_uno & 0.020600 & 21/25 & 0.000088 & 0.000264 \\
+Cox-EN & ibs & -0.002600 & 20/25 & 0.013555 & 0.020332 \\
+RSF & c\_harrell & 0.046600 & 19/25 & 0.001844 & 0.003073 \\
+RSF & c\_uno & 0.041100 & 16/25 & 0.012466 & 0.018700 \\
+RSF & ibs & -0.005600 & 19/25 & 0.003419 & 0.006411 \\
+GB-Cox & c\_harrell & 0.034800 & 22/25 & 0.000329 & 0.000823 \\
+GB-Cox & c\_uno & 0.030500 & 19/25 & 0.004175 & 0.006959 \\
+GB-Cox & ibs & -0.015000 & 22/25 & 0.000032 & 0.000160 \\
+DeepSurv & c\_harrell & 0.048900 & 21/25 & 0.000012 & 0.000091 \\
+DeepSurv & c\_uno & 0.041500 & 20/25 & 0.000556 & 0.001353 \\
+DeepSurv & ibs & -0.009100 & 18/25 & 0.000715 & 0.002145 \\
+DeepHit & c\_harrell & 0.066600 & 25/25 & 0.000000 & 0.000001 \\
+DeepHit & c\_uno & 0.056100 & 24/25 & 0.000000 & 0.000002 \\
+DeepHit & ibs & -0.050900 & 23/25 & 0.000000 & 0.000004 \\
+CalSurv v1 (per-cohort) & c\_harrell & 0.031100 & 21/25 & 0.000018 & 0.000091 \\
+CalSurv v1 (per-cohort) & c\_uno & 0.029900 & 22/25 & 0.000010 & 0.000050 \\
+CalSurv v1 (per-cohort) & ibs & -0.008700 & 24/25 & 0.000022 & 0.000160 \\
+Pooled CoxPH (clinical) & c\_harrell & 0.024500 & 20/25 & 0.000489 & 0.001049 \\
+Pooled CoxPH (clinical) & c\_uno & 0.026200 & 21/25 & 0.000054 & 0.000202 \\
+Pooled CoxPH (clinical) & ibs & -0.004000 & 21/25 & 0.004175 & 0.006959 \\
+Pooled Cox-EN & c\_harrell & 0.007400 & 17/25 & 0.075480 & 0.087092 \\
+Pooled Cox-EN & c\_uno & 0.007700 & 17/25 & 0.039339 & 0.049173 \\
+Pooled Cox-EN & ibs & -0.002500 & 16/25 & 0.148480 & 0.180390 \\
+Pooled RSF & c\_harrell & 0.014900 & 18/25 & 0.036682 & 0.050021 \\
+Pooled RSF & c\_uno & 0.016600 & 17/25 & 0.055070 & 0.063543 \\
+Pooled RSF & ibs & -0.004100 & 18/25 & 0.023650 & 0.032250 \\
+Pooled DeepSurv & c\_harrell & 0.011100 & 18/25 & 0.042150 & 0.052688 \\
+Pooled DeepSurv & c\_uno & 0.011600 & 20/25 & 0.021908 & 0.029875 \\
+Pooled DeepSurv & ibs & -0.002300 & 15/25 & 0.156338 & 0.180390 \\
+Pan-cancer net, no linear term & c\_harrell & 0.005500 & 14/25 & 0.106964 & 0.114604 \\
+Pan-cancer net, no linear term & c\_uno & 0.005600 & 16/25 & 0.066702 & 0.071466 \\
+Pan-cancer net, no linear term & ibs & -0.002100 & 12/25 & 0.457846 & 0.457846 \\
+Pan-cancer net + Cox-EN offset & c\_harrell & 0.023800 & 19/25 & 0.001027 & 0.001926 \\
+Pan-cancer net + Cox-EN offset & c\_uno & 0.021000 & 21/25 & 0.000808 & 0.001515 \\
+Pan-cancer net + Cox-EN offset & ibs & -0.006200 & 19/25 & 0.000715 & 0.002145 \\
+Pan-cancer net + offset + cal. loss & c\_harrell & 0.024000 & 18/25 & 0.006129 & 0.009194 \\
+Pan-cancer net + offset + cal. loss & c\_uno & 0.022900 & 18/25 & 0.000631 & 0.001353 \\
+Pan-cancer net + offset + cal. loss & ibs & -0.005600 & 19/25 & 0.001816 & 0.004539 \\
+Ours (single seed) & c\_harrell & 0.002000 & 13/25 & 0.375772 & 0.375772 \\
+Ours (single seed) & c\_uno & 0.001400 & 14/25 & 0.672075 & 0.672075 \\
+Ours (single seed) & ibs & -0.000800 & 14/25 & 0.426142 & 0.456581 \\
+\bottomrule
+\end{tabular}

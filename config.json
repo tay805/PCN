@@ -1,0 +1,148 @@
+{
+  "cohorts": [
+    "BLCA",
+    "BRCA",
+    "HNSC",
+    "KIRC",
+    "LUAD"
+  ],
+  "endpoint": "OS",
+  "k_folds": 5,
+  "seed": 2026,
+  "val_frac": 0.15,
+  "baselines": [
+    "cox_clinical",
+    "cox_en",
+    "rsf",
+    "gbsa",
+    "deepsurv",
+    "deephit"
+  ],
+  "grid": {
+    "fusion": [
+      "gate",
+      "concat"
+    ],
+    "lam_xcal": [
+      0,
+      5,
+      20,
+      50
+    ],
+    "lam_brier": [
+      0,
+      1
+    ]
+  },
+  "calsurv_cfg": {
+    "beta_kl": 0.001,
+    "n_bins": 20,
+    "d": 32,
+    "hidden": 64,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "batch": 256,
+    "max_epochs": 300,
+    "patience": 30,
+    "ckpt_every": 5,
+    "warmup": 20,
+    "ramp": 20
+  },
+  "deep_cfg": {
+    "n_bins": 20,
+    "hidden": 64,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "batch": 256,
+    "max_epochs": 300,
+    "patience": 30,
+    "ckpt_every": 5
+  },
+  "select_c_tol": 0.02,
+  "lib_version": "1.0",
+  "pan_cfg": {
+    "n_bins": 20,
+    "d": 32,
+    "hidden": 64,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "batch": 512,
+    "max_epochs": 300,
+    "patience": 30,
+    "ckpt_every": 10,
+    "warmup": 20,
+    "ramp": 20,
+    "lam_lin": 0.001
+  },
+  "pan_variants": {
+    "pan": {
+      "anchor": false,
+      "deep": true,
+      "offset": false,
+      "lam_xcal": 0.0,
+      "lam_brier": 0.0
+    },
+    "pan_anchor": {
+      "anchor": true,
+      "deep": true,
+      "offset": false,
+      "lam_xcal": 0.0,
+      "lam_brier": 0.0
+    },
+    "pan_off": {
+      "anchor": false,
+      "deep": true,
+      "offset": true,
+      "lam_xcal": 0.0,
+      "lam_brier": 0.0
+    },
+    "pan_off_cal": {
+      "anchor": false,
+      "deep": true,
+      "offset": true,
+      "lam_xcal": 20.0,
+      "lam_brier": 1.0
+    }
+  },
+  "main_model": "pan_anchor",
+  "n_seeds": 5,
+  "pooled_baselines": [
+    "pool_cox_clinical",
+    "pool_cox_en",
+    "pool_rsf",
+    "pool_deepsurv"
+  ],
+  "lc_fractions": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "lc_percohort": [
+    "cox_en",
+    "rsf",
+    "deepsurv"
+  ],
+  "lc_pooled": [
+    "pool_cox_en",
+    "pool_rsf",
+    "pool_deepsurv",
+    "pan_anchor"
+  ],
+  "cv_repeats": 4,
+  "rep_percohort": [
+    "cox_clinical",
+    "cox_en",
+    "rsf",
+    "deepsurv"
+  ],
+  "rep_pooled": [
+    "pool_cox_en",
+    "pool_rsf",
+    "pool_deepsurv",
+    "pan_anchor"
+  ]
+}

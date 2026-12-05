@@ -1,0 +1,6 @@
+cohort,patients,events,censoring_%,median_followup_days,clinical_vars,pathways,genes,missing_stage_%
+BLCA,405,177,56.3,536.0,"age, male, stage, grade",50,4193,0.5
+BRCA,1081,151,86.0,865.0,"age, male, stage",50,4193,2.2
+HNSC,519,220,57.6,646.0,"age, male, stage, grade",50,4193,0.0
+KIRC,531,175,67.0,1200.0,"age, male, stage, grade",50,4193,0.6
+LUAD,502,182,63.7,656.5,"age, male, stage",50,4193,1.6

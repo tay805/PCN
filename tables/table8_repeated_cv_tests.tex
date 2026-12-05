@@ -1,0 +1,20 @@
+\begin{tabular}{llrrlrr}
+\toprule
+comparator & metric & pairs & mean diff (ours-other) & ours better & corrected t-test p & naive Wilcoxon p \\
+\midrule
+cox\_clinical & c\_harrell & 125 & 0.027600 & 100/125 & 0.157788 & 0.000000 \\
+cox\_clinical & ibs & 125 & NaN & 83/125 & NaN & NaN \\
+cox\_en & c\_harrell & 125 & 0.008800 & 77/125 & 0.616677 & 0.000424 \\
+cox\_en & ibs & 125 & NaN & 80/125 & NaN & NaN \\
+deepsurv & c\_harrell & 125 & 0.043600 & 103/125 & 0.156865 & 0.000000 \\
+deepsurv & ibs & 125 & NaN & 87/125 & NaN & NaN \\
+pool\_cox\_en & c\_harrell & 125 & 0.001900 & 69/125 & 0.888928 & 0.286967 \\
+pool\_cox\_en & ibs & 125 & NaN & 84/125 & NaN & NaN \\
+pool\_deepsurv & c\_harrell & 125 & 0.007700 & 76/125 & 0.631319 & 0.002658 \\
+pool\_deepsurv & ibs & 125 & NaN & 75/125 & NaN & NaN \\
+pool\_rsf & c\_harrell & 125 & 0.007400 & 75/125 & 0.650029 & 0.005555 \\
+pool\_rsf & ibs & 125 & NaN & 85/125 & NaN & NaN \\
+rsf & c\_harrell & 125 & 0.041800 & 103/125 & 0.095585 & 0.000000 \\
+rsf & ibs & 125 & NaN & 97/125 & NaN & NaN \\
+\bottomrule
+\end{tabular}

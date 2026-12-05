@@ -1,0 +1,11 @@
+Method,BLCA,BRCA,HNSC,KIRC,LUAD
+CoxPH (clinical),5/5,5/5,5/5,5/5,5/5
+Cox-EN,5/5,5/5,5/5,5/5,5/5
+RSF,5/5,5/5,5/5,5/5,5/5
+GB-Cox,4/5,5/5,4/5,5/5,4/5
+DeepSurv,5/5,5/5,5/5,5/5,5/5
+DeepHit,3/5,1/5,2/5,1/5,4/5
+CalSurv-NLL (no cal. loss),5/5,5/5,5/5,5/5,5/5
+CalSurv-NLL + post-hoc recal.,5/5,5/5,5/5,5/5,5/5
+Concat-NLL,5/5,5/5,4/5,4/4,5/5
+CalSurv (ours),5/5,5/5,5/5,5/5,5/5
