@@ -16,7 +16,7 @@ PCN is a discrete-time survival network trained jointly on several TCGA cancer t
 | `results/<COHORT>/<method>/fold<k>.json` | Test and validation metrics for every cohort, method and fold |
 | `tables/`, `figures/` | Tables and figures written by the `Results` notebook |
 | `logs/` | Run logs written by the training notebooks |
-| `scripts/` | Scripts that rebuild the paper's tables, figures and reported numbers from `results/` |
+| `scripts/` | Scripts that rebuild the paper's tables, figures and reported numbers from `results/`; `scripts/figsrc/fig_arch.tex` is the source of the architecture figure |
 
 ## Data
 
@@ -132,7 +132,7 @@ python scripts/make_numbers.py . out
 python scripts/make_figures.py . out
 ```
 
-This writes the paper's tables to `out/tables/`, the figures to `out/figures/`, and every reported number to `out/numbers.json`. The `Results` notebook can also be run directly on this repository, because it reads only the JSON result files.
+This writes the paper's tables to `out/tables/` (including the per-cohort table of C-index differences with 95% bootstrap intervals over the 25 repeated cross-validation folds of each cohort), the forest plot and learning curve to `out/figures/`, and every reported number to `out/numbers.json`. The architecture figure is drawn from `scripts/figsrc/fig_arch.tex` with `pdflatex` (TikZ). The `Results` notebook can also be run directly on this repository, because it reads only the JSON result files.
 
 The saved survival curves (`.npz`) and model checkpoints are not included because of their size. A notebook run on this repository therefore retrains every unit from scratch instead of skipping it.
 

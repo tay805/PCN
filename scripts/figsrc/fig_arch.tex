@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{mid}{HTML}{3B6EA5}
+\definecolor{inpfill}{HTML}{EAF1F8}
+\definecolor{keyfill}{HTML}{D6E3F1}
+\definecolor{outfill}{HTML}{F2F3F5}
+\definecolor{outline}{HTML}{687A93}
+\begin{document}
+\begin{tikzpicture}[
+  font=\fontsize{8.5}{10}\selectfont, text=navy,
+  box/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}, draw=mid, rounded corners=2pt, align=center, inner sep=3pt, minimum height=9mm, line width=0.6pt, fill=white},
+  inp/.style={box, fill=inpfill, text width=35mm},
+  enc/.style={box, text width=34mm},
+  key/.style={box, draw=navy, fill=keyfill, line width=0.9pt},
+  outb/.style={box, draw=outline, fill=outfill, text width=37mm},
+  t/.style={font=\fontsize{9}{11}\selectfont\bfseries},
+  arr/.style={-{Latex[length=1.8mm]}, mid, line width=0.6pt}]
+\node[inp] (clin) at (0,0)    {{\bfseries\fontsize{9}{11}\selectfont Clinical variables}\\age, sex, stage, grade\\and missing-value flags};
+\node[inp] (path) at (0,-1.75) {{\bfseries\fontsize{9}{11}\selectfont Gene expression}\\summarised as 50\\Hallmark pathway scores};
+\node[inp] (coh)  at (0,-3.4) {{\bfseries\fontsize{9}{11}\selectfont Cancer type}};
+\node[enc] (mlp)  at (4.25,0)    {{\bfseries\fontsize{9}{11}\selectfont Clinical encoder}\\two-layer network};
+\node[enc] (tf)   at (4.25,-1.75) {{\bfseries\fontsize{9}{11}\selectfont Pathway encoder}\\one token per pathway,\\Transformer};
+\node[enc] (emb)  at (4.25,-3.4) {{\bfseries\fontsize{9}{11}\selectfont Cancer-type}\\embedding};
+\begin{scope}[on background layer]
+\node[fit=(mlp)(tf)(emb), draw=mid!55, fill=inpfill!45, dashed, rounded corners=3pt, inner sep=5pt] (shared) {};
+\end{scope}
+\node[font=\fontsize{8}{10}\selectfont\itshape, text=mid, above=0pt of shared] {shared across all cancers};
+\draw[arr] (clin) -- (mlp); \draw[arr] (path) -- (tf); \draw[arr] (coh) -- (emb);
+\node[box, draw=navy, line width=0.9pt, text width=29mm] (g) at (8.2,-1.75) {{\bfseries\fontsize{9}{11}\selectfont Shared prediction network}\\one output per\\time interval};
+\draw[arr] (mlp.east) -- ++(0.4,0) |- ($(g.west)+(0,0.22)$);
+\draw[arr] (tf.east) -- (g.west);
+\draw[arr] (emb.east) -- ++(0.4,0) |- ($(g.west)+(0,-0.22)$);
+\node[key, text width=42mm] (lin) at (8.45,-4.7) {{\bfseries\fontsize{9}{11}\selectfont Cancer-specific terms}\\baseline term per interval\\+ linear effects of the inputs};
+\draw[arr] (coh.south) |- (lin.west);
+\draw[arr, dashed] (clin.west) -- ++(-0.35,0) |- ($(lin.west)+(0,-0.3)$);
+\draw[dashed, mid, line width=0.6pt] (path.west) -- ++(-0.35,0);
+\node[circle, draw=navy, line width=0.7pt, fill=white, inner sep=0.8pt, font=\fontsize{9}{11}\selectfont] (plus) at (10.35,-1.75) {$+$};
+\draw[arr] (g) -- (plus);
+\draw[arr] (lin.north -| plus) -- (plus.south);
+\node[outb] (haz) at (13.25,-1.75) {{\bfseries\fontsize{9}{11}\selectfont Hazard per time interval}\\sigmoid of the sum};
+\node[outb] (surv) at (13.25,-3.6) {{\bfseries\fontsize{9}{11}\selectfont Predicted survival curve}\\product of the interval\\survival probabilities};
+\draw[arr] (plus) -- (haz);
+\draw[arr] (haz) -- (surv);
+\end{tikzpicture}
+\end{document}

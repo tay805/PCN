@@ -75,7 +75,7 @@ SPEC = [
     ("deepsurv", "DeepSurv", "per cohort"), ("deephit", "DeepHit", "per cohort"),
     ("pool_cox_clinical", "CoxPH (clinical)", "pooled"), ("pool_cox_en", "Cox-EN", "pooled"),
     ("pool_rsf", "RSF", "pooled"), ("pool_deepsurv", "DeepSurv", "pooled"),
-    (MAIN, "\\textbf{PCN (ours)}", "pooled"),
+    (MAIN, "PCN (ours)", "pooled"),
 ]
 def fp(p):
     return "$<$0.001" if p < 0.001 else (f"{p:.3f}" if p < 0.01 else f"{p:.2f}")
@@ -98,12 +98,15 @@ with open(os.path.join(OUT, "tables", "tab_main.tex"), "w") as fh:
             fh.write("\\midrule\n")
         cells = []
         for k, col in (("c", "c_harrell"), ("u", "c_uno"), ("ibs", "ibs")):
-            s = msd(g[col])
+            s = f"{np.nanmean(g[col]):.3f}"
             if abs(stats_main[m][k] - best[k]) < 1e-12:
-                s = "\\textbf{" + s.replace("\\,$\\pm$\\,", "}\\,$\\pm$\\,", 1)
+                s = "\\textbf{" + s + "}"
             cells.append(s)
+        o = f"{stats_main[m]['one5']}/{stats_main[m]['one5n']}"
+        if stats_main[m]['one5'] == max(v['one5'] for v in stats_main.values()):
+            o = "\\textbf{" + o + "}"
         st_lab = st if st != prev else ""
-        fh.write(f"{st_lab} & {disp} & {cells[0]} & {cells[1]} & {cells[2]} & {stats_main[m]['one5']}/{stats_main[m]['one5n']}\\\\\n")
+        fh.write(f"{st_lab} & {disp} & {cells[0]} & {cells[1]} & {cells[2]} & {o}\\\\\n")
         prev = st
     fh.write("\\bottomrule\n\\end{tabular}\n")
 
@@ -160,11 +163,11 @@ put("nRepeats", C["cv_repeats"] + 1, "{:.0f}"); put("nRepPairs", 125, "{:.0f}")
 POOL = [("cox_en", "pool_cox_en", "Cox-EN"), ("rsf", "pool_rsf", "RSF"), ("deepsurv", "pool_deepsurv", "DeepSurv")]
 with open(os.path.join(OUT, "tables", "tab_pool.tex"), "w") as fh:
     fh.write("\\begin{tabular}{lccccc}\n\\toprule\n")
-    fh.write("Model & Per cohort & Pooled & $\\Delta C_{\\mathrm{H}}$ & Repeats & $p$ (pre-spec.~/ sens.)\\\\\n\\midrule\n")
+    fh.write("Model & Per cohort & Pooled & $\\Delta C_{\\mathrm{H}}$ & $p$ (pre-spec.) & $p$ (sens.)\\\\\n\\midrule\n")
     for a, b, disp in POOL:
         dm, p, n, per = rpair(b, a, "c_harrell")
         _, p2, _, _ = rpair(b, a, "c_harrell", split_avg=True)
-        fh.write(f"{disp} & {repC[a]:.3f} & {repC[b]:.3f} & {dm:+.3f} & {(per > 0).sum()}/{len(per)} & {fp(p)} / {fp(p2)}\\\\\n")
+        fh.write(f"{disp} & {repC[a]:.3f} & {repC[b]:.3f} & {dm:+.3f} & {fp(p)} & {fp(p2)}\\\\\n")
         key = disp.replace("-", "")
         put(f"gain{key}", dm, "{:.3f}"); put(f"gainRepPos{key}", (per > 0).sum(), "{:.0f}")
         put(f"gainP{key}", p, "{:.2f}"); N[f"gainPsens{key}"] = {"value": float(p2), "text": fp(p2)}
@@ -179,14 +182,14 @@ put("gapPooledCoxENvsDeepSurv", dm, "{:.3f}"); put("gapPooledP", p, "{:.2f}")
 
 OURS1 = C["main_model"]
 with open(os.path.join(OUT, "tables", "tab_repcv.tex"), "w") as fh:
-    fh.write("\\begin{tabular}{lcccc}\n\\toprule\n")
-    fh.write("Comparator & $C_{\\mathrm{H}}$ & $\\Delta C_{\\mathrm{H}}$ & PCN better & $p$\\\\\n\\midrule\n")
-    fh.write(f"PCN (ours) & {repC[OURS1]:.3f} & -- & -- & --\\\\\n\\midrule\n")
+    fh.write("\\begin{tabular}{lccc}\n\\toprule\n")
+    fh.write("Model & $C_{\\mathrm{H}}$ & $\\Delta C_{\\mathrm{H}}$ & $p$\\\\\n\\midrule\n")
+    fh.write(f"PCN (ours) & {repC[OURS1]:.3f} & -- & --\\\\\n\\midrule\n")
     for m, disp in (("pool_cox_en", "Pooled Cox-EN"), ("pool_deepsurv", "Pooled DeepSurv"), ("pool_rsf", "Pooled RSF"),
                     ("cox_en", "Cox-EN"), ("cox_clinical", "CoxPH (clinical)"), ("rsf", "RSF"), ("deepsurv", "DeepSurv")):
         dm, p, n, per = rpair(OURS1, m, "c_harrell")
         j = R[R.method == OURS1].set_index(KEY).c_harrell - R[R.method == m].set_index(KEY).c_harrell
-        fh.write(f"{disp} & {repC[m]:.3f} & {dm:+.3f} & {(j > 0).sum()}/{j.notna().sum()} & {p:.2f}\\\\\n")
+        fh.write(f"{disp} & {repC[m]:.3f} & {dm:+.3f} & {p:.2f}\\\\\n")
         if m == "pool_cox_en":
             put("repCOurs", repC[OURS1], "{:.3f}"); put("repCPoolCoxEN", repC[m], "{:.3f}")
             put("repDvsPoolCoxEN", dm, "{:.3f}"); put("repPvsPoolCoxEN", p, "{:.2f}")
@@ -198,9 +201,9 @@ with open(os.path.join(OUT, "tables", "tab_repcv.tex"), "w") as fh:
 put("repIbsOurs", repI[OURS1], "{:.3f}"); put("repIbsPoolCoxEN", repI["pool_cox_en"], "{:.3f}")
 
 ABL = [(C["main_model"], "PCN, single seed (full model)"),
-       ("pan", "\\quad without cohort-specific linear term"),
+       ("pan", "\\quad without cancer-specific linear term"),
        ("pan_off", "\\quad linear term replaced by fixed Cox-EN offset"),
-       ("pan_off_cal", "\\quad offset + calibration loss"),
+       ("pan_off_cal", "\\quad offset + X-CAL and Brier losses"),
        (MAIN, "PCN, 5-seed ensemble")]
 with open(os.path.join(OUT, "tables", "tab_ablation.tex"), "w") as fh:
     fh.write("\\begin{tabular}{lccc}\n\\toprule\n")
@@ -242,6 +245,25 @@ put("lcNLowPooled", lc.loc[("pool_cox_en", 0.25), "n"], "{:,.0f}")
 put("lcNHighPooled", lc.loc[("pool_cox_en", 1.0), "n"], "{:,.0f}")
 put("lcNHighPerCohort", lc.loc[("cox_en", 1.0), "n"], "{:,.0f}")
 put("lcNLowPerCohort", lc.loc[("cox_en", 0.25), "n"], "{:,.0f}")
+
+rng = np.random.default_rng(2026)
+def _boot(x, B=10000):
+    x = np.asarray(x); m = x[rng.integers(0, len(x), (B, len(x)))].mean(1)
+    return x.mean(), *np.percentile(m, [2.5, 97.5])
+def _s(v):
+    return ("$-$" if v < 0 else "$+$") + f"{abs(v):.3f}"
+PC = D[D.method.isin([OURS1, "pool_cox_en", "cox_en"]) & D.kind.isin(["main", "rep"])]
+PC = PC.pivot_table(index=["cohort", "rep", "fold"], columns="method", values="c_harrell").reset_index()
+with open(os.path.join(OUT, "tables", "tab_percohort.tex"), "w") as fh:
+    fh.write("\\begin{tabular}{lcc}\n\\toprule\n")
+    fh.write("Cohort & PCN $-$ pooled Cox-EN & PCN $-$ Cox-EN (per cohort)\\\\\n\\midrule\n")
+    for coh, g in PC.groupby("cohort"):
+        cells = []
+        for comp in ("pool_cox_en", "cox_en"):
+            mu, lo, hi = _boot(g[OURS1] - g[comp])
+            cells.append(f"{_s(mu)} [{_s(lo)}, {_s(hi)}]")
+        fh.write(f"{coh} & {cells[0]} & {cells[1]}\\\\\n")
+    fh.write("\\bottomrule\n\\end{tabular}\n")
 
 PKEYS = ["pCvsPoolCoxEN", "pCvsPerCohortMax", "gapPooledP", "repPvsPoolCoxEN", "repPvsCoxEN", "pPanOff"] + \
         [k for k in N if k.startswith(("gainP", "gapP"))]

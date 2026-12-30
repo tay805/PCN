@@ -21,7 +21,7 @@ for js in glob.glob(os.path.join(RUN, "results", "*", "*", "fold*.json")):
 D = pd.DataFrame(rows)
 M = D[D.kind == "main"]
 
-plt.rcParams.update({"font.size": 7.5, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False,
+plt.rcParams.update({"font.size": 9, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.5, "pdf.fonttype": 42})
 BLUE, ORANGE, AQUA, INK, GREY = "#257de0", "#f47230", "#00b894", "#333333", "#8a8a8a"
 MARK = dict(zip(C["cohorts"], ["o", "s", "^", "D", "v"]))
@@ -41,7 +41,7 @@ for title, ms in groups:
     for m, lab in ms:
         ypos.append((m, lab, y)); y += 1
     y += 0.3
-fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.55), sharey=True)
+fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.65), sharey=True)
 for ax, (col, title) in zip(axes, [("c", "Harrell's C-index (higher is better)"), ("ibs", "Integrated Brier score (lower is better)")]):
     for m, lab, yy in ypos:
         g = M[M.method == m]
@@ -50,10 +50,10 @@ for ax, (col, title) in zip(axes, [("c", "Harrell's C-index (higher is better)")
         ax.plot([lo, hi], [yy, yy], color=colr, lw=1.8, solid_capstyle="round", zorder=2)
         ax.plot(mu, yy, "o", color=colr, ms=5, mec="white", mew=0.8, zorder=3)
         for coh, gc in g.groupby("cohort"):
-            ax.plot(gc[col].mean(), yy - 0.3, MARK[coh], color=GREY, ms=2.4, alpha=0.85, zorder=1)
+            ax.plot(gc[col].mean(), yy - 0.3, MARK[coh], color=GREY, ms=3.0, alpha=0.85, zorder=1)
     ax.axvline(M[M.method == "pool_cox_en"][col].mean(), color=GREY, ls="--", lw=0.7, zorder=0)
     ax.axhline(headers[1][1] - 0.65, color="#cccccc", lw=0.7)
-    ax.set_title(title, fontsize=7.5, loc="left"); ax.grid(axis="y", visible=False)
+    ax.set_title(title, fontsize=9, loc="left"); ax.grid(axis="y", visible=False)
     ax.set_ylim(y - 0.1, -0.7)
 axes[0].set_yticks([p[2] for p in ypos]); axes[0].set_yticklabels([p[1] for p in ypos]); axes[0].tick_params(axis="y", length=0)
 for lab in axes[0].get_yticklabels():
@@ -62,7 +62,7 @@ for lab in axes[0].get_yticklabels():
 for title, hy in headers:
     axes[0].text(-0.02, hy, title, transform=axes[0].get_yaxis_transform(), ha="right", va="center", fontweight="bold", color=INK)
 h = [plt.Line2D([], [], ls="", marker=MARK[c], color=GREY, ms=3.5, label=c) for c in C["cohorts"]]
-fig.legend(handles=h, loc="lower center", ncol=5, frameon=False, fontsize=7, bbox_to_anchor=(0.62, -0.01))
+fig.legend(handles=h, loc="lower center", ncol=5, frameon=False, fontsize=8.5, bbox_to_anchor=(0.62, -0.01))
 fig.tight_layout(rect=(0, 0.06, 1, 1))
 fig.savefig(os.path.join(OUT, "figures", "fig_forest.pdf"), bbox_inches="tight")
 plt.close(fig)
@@ -75,7 +75,7 @@ A = L.groupby(["method", "setting", "frac"]).agg(C=("c", "mean"), se=("c", lambd
                                                 n=("n_seen", "mean")).reset_index()
 FAM = {"cox_en": ("Cox-EN", INK), "pool_cox_en": ("Cox-EN", INK), "rsf": ("RSF", ORANGE), "pool_rsf": ("RSF", ORANGE),
        "deepsurv": ("DeepSurv", AQUA), "pool_deepsurv": ("DeepSurv", AQUA), "pan_anchor": ("PCN", BLUE)}
-fig, ax = plt.subplots(figsize=(3.45, 2.35))
+fig, ax = plt.subplots(figsize=(3.5, 2.75))
 ends = []
 for (m, st), g in A.groupby(["method", "setting"]):
     g = g.sort_values("n"); lab, col = FAM[m]
@@ -84,7 +84,7 @@ for (m, st), g in A.groupby(["method", "setting"]):
     i = 0 if st == "per-cohort" else -1
     ends.append([st, g.n.iloc[i], g.C.iloc[i], lab])
 ax.set_xscale("log")
-lo, hi = ax.get_ylim(); gap = 0.055 * (hi - lo)
+lo, hi = ax.get_ylim(); gap = 0.075 * (hi - lo)
 for st in ("per-cohort", "pooled"):
     grp = sorted([e + [e[2]] for e in ends if e[0] == st], key=lambda e: e[2])
     for i in range(1, len(grp)):
@@ -92,13 +92,14 @@ for st in ("per-cohort", "pooled"):
     shift = np.mean([e[4] for e in grp]) - np.mean([e[2] for e in grp])
     left = st == "per-cohort"
     for _, x, yl, lab, yt in grp:
-        ax.annotate(lab, xy=(x, yt), xytext=(x / 1.25 if left else x * 1.25, yl + shift), textcoords="data", fontsize=6.5,
+        ax.annotate(lab, xy=(x, yt), xytext=(x / 1.25 if left else x * 1.25, yl + shift), textcoords="data", fontsize=8.5,
                     color=INK, va="center", ha="right" if left else "left",
                     arrowprops=dict(arrowstyle="-", color="#9a9a9a", lw=0.5, shrinkA=0, shrinkB=2))
 ticks = [100, 200, 500, 1000, 2000]
-ax.set_xticks(ticks); ax.set_xticklabels([f"{t:,}" for t in ticks]); ax.minorticks_off()
-ax.set_xlim(A.n.min() / 2.4, A.n.max() * 2.3)
-ax.set_xlabel("Training patients seen by the model (log scale)")
+ax.set_xticks(ticks); ax.set_xticklabels(["100", "200", "500", "1k", "2k"]); ax.minorticks_off()
+ax.legend(handles=[plt.Line2D([], [], color=INK, lw=1.0, ls="--", label="trained per cohort"), plt.Line2D([], [], color=INK, lw=1.6, ls="-", label="trained pooled")], loc="lower right", frameon=False, fontsize=8.5, handlelength=2.2)
+ax.set_xlim(A.n.min() / 5.2, A.n.max() * 3.0)
+ax.set_xlabel("Training patients (log scale)")
 ax.set_ylabel("Mean test C-index (Harrell)")
 fig.tight_layout()
 fig.savefig(os.path.join(OUT, "figures", "fig_learning_curve.pdf"), bbox_inches="tight")
