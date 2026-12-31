@@ -184,7 +184,7 @@ OURS1 = C["main_model"]
 with open(os.path.join(OUT, "tables", "tab_repcv.tex"), "w") as fh:
     fh.write("\\begin{tabular}{lccc}\n\\toprule\n")
     fh.write("Model & $C_{\\mathrm{H}}$ & $\\Delta C_{\\mathrm{H}}$ & $p$\\\\\n\\midrule\n")
-    fh.write(f"PCN (ours) & {repC[OURS1]:.3f} & -- & --\\\\\n\\midrule\n")
+    fh.write(f"PCN, single seed (ours) & {repC[OURS1]:.3f} & -- & --\\\\\n\\midrule\n")
     for m, disp in (("pool_cox_en", "Pooled Cox-EN"), ("pool_deepsurv", "Pooled DeepSurv"), ("pool_rsf", "Pooled RSF"),
                     ("cox_en", "Cox-EN"), ("cox_clinical", "CoxPH (clinical)"), ("rsf", "RSF"), ("deepsurv", "DeepSurv")):
         dm, p, n, per = rpair(OURS1, m, "c_harrell")
@@ -266,7 +266,7 @@ with open(os.path.join(OUT, "tables", "tab_percohort.tex"), "w") as fh:
     fh.write("\\bottomrule\n\\end{tabular}\n")
 
 PKEYS = ["pCvsPoolCoxEN", "pCvsPerCohortMax", "gapPooledP", "repPvsPoolCoxEN", "repPvsCoxEN", "pPanOff"] + \
-        [k for k in N if k.startswith(("gainP", "gapP"))]
+        [k for k in N if k.startswith(("gainP", "gapP")) and not k.startswith("gapPooled")]
 for k in set(PKEYS):
     v = N[k]["value"]
     N[k]["text"] = "{<}0.001" if v < 0.001 else "{=}" + (f"{v:.3f}" if v < 0.01 else f"{v:.2f}")
